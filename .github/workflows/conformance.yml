@@ -9,4 +9,10 @@ jobs:
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DITDA_TLS=ON -DITDA_ZLIB=ON -DIEUM_BUILD_TESTS=OFF
       - run: cmake --build build -j --target itda_conformance_server
       - run: curl -sSfL https://github.com/summerwind/h2spec/releases/download/v2.6.0/h2spec_linux_amd64.tar.gz | tar xz h2spec
-      - run: python3 libs/itda/conformance/run.py "$(find build -name itda_conformance_server -type f)" ./h2spec
+      - run: python3 -u libs/itda/conformance/run.py "$(find build -name itda_conformance_server -type f)" ./h2spec 2>&1 | tee run.log
+        shell: bash # with pipefail
+      - if: always() # the results and the end of the log as annotations, readable without the log
+        run: |
+          annotate() { local text; text=$(sed -e 's/\x1b\[[0-9;]*m//g' -e 's/\r//g' -e 's/%/%25/g'); [ -z "$text" ] || echo "::$1::${text//$'\n'/%0A}"; }
+          grep -aoE '(h2spec (plain|TLS)|Autobahn): [0-9]+/.*' run.log | annotate notice
+          if [ "${{ job.status }}" != success ]; then tail -c 3000 run.log | annotate error; fi
