@@ -1,0 +1,17 @@
+name: conformance
+on: [push, pull_request]
+jobs:
+  conformance: # h2spec and the Autobahn Testsuite, see libs/itda/conformance/run.py
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DITDA_TLS=ON -DITDA_ZLIB=ON -DIEUM_BUILD_TESTS=OFF
+      - run: cmake --build build -j --target itda_conformance_server
+      - run: curl -sSfL https://github.com/summerwind/h2spec/releases/download/v2.6.0/h2spec_linux_amd64.tar.gz | tar xz h2spec
+      - run: python3 -u libs/itda/conformance/run.py "$(find build -name itda_conformance_server -type f)" ./h2spec 2>&1 | tee run.log
+        shell: bash # with pipefail
+      - if: failure() # the end of the log as an annotation, readable without the log
+        run: |
+          annotate() { local text; text=$(sed -e 's/\x1b\[[0-9;]*m//g' -e 's/\r//g' -e 's/%/%25/g'); [ -z "$text" ] || echo "::$1::${text//$'\n'/%0A}"; }
+          tail -c 3000 run.log | annotate error

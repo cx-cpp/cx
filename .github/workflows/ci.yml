@@ -24,6 +24,23 @@ jobs:
       - run: cmake -S . -B build -DITDA_IOURING=ON -DIEUM_SANITIZE=${{ matrix.sanitize }} -DITDA_TLS=ON -DITDA_ZLIB=ON
       - run: cmake --build build -j
       - run: ITDA_EXPECT_IOURING=1 ctest --test-dir build --output-on-failure # fails when the loop fell back to epoll
+  tsan: # the unit tests under ThreadSanitizer, which does not combine with IEUM_SANITIZE
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS=-fsanitize=thread -DITDA_TLS=ON -DITDA_ZLIB=ON
+      - run: cmake --build build -j
+      - run: sudo sysctl vm.mmap_rnd_bits=28 # ThreadSanitizer cannot map its memory with more
+      - run: ctest --test-dir build --output-on-failure 2>&1 | tee ctest.log
+        shell: bash # with pipefail
+      - if: failure() # the reports as an annotation, readable without the log
+        run: |
+          report=$(grep -E 'SUMMARY: ThreadSanitizer|\*\*\*|tests passed|^FAIL|Failed' ctest.log | sort | uniq -c | head -50)
+          echo "::error::${report//$'\n'/%0A}"
   fuzz: # a short run of every target; longer ones are run by hand
     runs-on: ubuntu-24.04
     steps:
