@@ -10,5 +10,5 @@
 
 - 쓰기만 닫는 `TcpStream::shutdown`
 - 파일 서빙의 여러 범위(`multipart/byteranges`) 요청
-- HTTP 클라이언트의 연결 재사용과 리다이렉트
+- HTTP 클라이언트의 압축 해제
 - 목록은 [제한 사항](libs/itda/README.md#제한-사항)에 있습니다.
