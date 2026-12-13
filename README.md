@@ -66,7 +66,7 @@ cmake_minimum_required(VERSION 3.22)
 project(app LANGUAGES CXX)
 
 include(FetchContent)
-FetchContent_Declare(ieum GIT_REPOSITORY https://github.com/dvdsvds/ieum.git GIT_TAG main)
+FetchContent_Declare(ieum GIT_REPOSITORY https://github.com/dvdsvds/ieum.git GIT_TAG v0.3.0)
 FetchContent_MakeAvailable(ieum)
 
 add_executable(app main.cpp)
@@ -77,7 +77,7 @@ target_link_libraries(app PRIVATE ieum::itda)
 cmake -S . -B build && cmake --build build && ./build/app
 ```
 
-The documentation describes the `main` branch. The last release, `v0.2.0`, lacks middleware, CORS, cookies, sessions, rate limiting, password hashing, multipart uploads, server response compression and io_uring. To keep building the same code, put a commit hash in `GIT_TAG` instead of `main`.
+The documentation describes release `v0.3.0`. Changes between releases are listed in the [CHANGELOG](CHANGELOG.md) (Korean). For code that is not released yet, put `main` or a commit hash in `GIT_TAG`.
 
 ## Libraries
 
