@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(ieum VERSION 0.2.0 LANGUAGES CXX)
+project(ieum VERSION 0.3.0 LANGUAGES CXX)
 
 option(IEUM_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
 option(IEUM_BUILD_TESTS "Build the tests of every library" ${PROJECT_IS_TOP_LEVEL})
