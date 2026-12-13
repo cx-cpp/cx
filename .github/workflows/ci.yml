@@ -13,6 +13,17 @@ jobs:
       - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DIEUM_SANITIZE=${{ matrix.sanitize }} -DITDA_TLS=ON -DITDA_ZLIB=ON
       - run: cmake --build build -j
       - run: ctest --test-dir build --output-on-failure
+  io_uring: # the same tests with ITDA_IOURING
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitize: ["OFF", "ON"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DITDA_IOURING=ON -DIEUM_SANITIZE=${{ matrix.sanitize }} -DITDA_TLS=ON -DITDA_ZLIB=ON
+      - run: cmake --build build -j
+      - run: ITDA_EXPECT_IOURING=1 ctest --test-dir build --output-on-failure # fails when the loop fell back to epoll
   fuzz: # a short run of every target; longer ones are run by hand
     runs-on: ubuntu-24.04
     steps:
