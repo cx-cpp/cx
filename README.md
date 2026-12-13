@@ -83,7 +83,7 @@ Each library is built and tested on its own, so you can use only the ones you ne
 
 | Library | Description | CMake target | Header |
 |---|---|---|---|
-| [itda](libs/itda/README.md) | Coroutine networking: TCP, HTTP server and client, WebSocket server, TLS, JSON | `ieum::itda`, `ieum::itda_tls` | `<ieum/itda.hpp>` |
+| [itda](libs/itda/README.md) | Coroutine networking: TCP, UDP, Unix sockets, HTTP/1.1 and HTTP/2 server and client, WebSocket, TLS, JSON | `ieum::itda`, `ieum::itda_tls` | `<ieum/itda.hpp>` |
 | [dure](libs/dure/README.md) | Thread pool | `ieum::dure` | `<ieum/dure.hpp>` |
 
 ## Requirements
