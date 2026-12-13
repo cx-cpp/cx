@@ -1,6 +1,6 @@
 # IEUM
 
-**C++20 coroutine HTTP server and networking library with no third-party dependencies** (OpenSSL only for TLS).
+**C++20 coroutine HTTP server and networking library with no third-party dependencies** (OpenSSL only for TLS, zlib only for compression).
 
 [![ci](https://github.com/dvdsvds/ieum/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dvdsvds/ieum/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -91,6 +91,7 @@ Each library is built and tested on its own, so you can use only the ones you ne
 - A C++20 compiler (checked with GCC 13.3 and clang 18.1.3)
 - CMake 3.22 or later
 - OpenSSL 3, only for the TLS module
+- zlib, only for the compression module
 
 ## Building the repository
 
