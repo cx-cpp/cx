@@ -32,7 +32,7 @@ jobs:
       - run: cmake --build build -j
       - run: python3 libs/itda/fuzz/seeds.py corpus
       - run: |
-          for name in server socket files split hpack json client message tls fetch compress; do
+          for name in server socket files split hpack json client message multipart tls fetch compress; do
             "$(find build -name itda_fuzz_$name -type f)" -max_total_time=45 -timeout=10 -dict=libs/itda/fuzz/http.dict corpus/$name
           done
       - run: cmake -S . -B build-threads -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DIEUM_FUZZ=ON -DIEUM_FUZZ_THREADS=ON -DIEUM_BUILD_TESTS=OFF -DIEUM_BUILD_EXAMPLES=OFF
