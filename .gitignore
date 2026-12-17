@@ -1,5 +1,6 @@
 build*/
 __pycache__/
+.cache/
 
 # internal notes, kept locally only
 libs/*/docs/learn/
