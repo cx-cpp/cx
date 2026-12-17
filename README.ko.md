@@ -2,7 +2,7 @@
 
 **외부 의존성이 없는 C++20 코루틴 HTTP 서버·네트워크 라이브러리** (TLS만 OpenSSL 사용)
 
-[![ci](https://github.com/dvdsvds/ieum/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dvdsvds/ieum/actions/workflows/ci.yml)
+[![ci](https://github.com/ieum-cpp/ieum/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ieum-cpp/ieum/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [English](README.md) | 한국어
@@ -68,7 +68,7 @@ cmake_minimum_required(VERSION 3.22)
 project(app LANGUAGES CXX)
 
 include(FetchContent)
-FetchContent_Declare(ieum GIT_REPOSITORY https://github.com/dvdsvds/ieum.git GIT_TAG v0.4.0)
+FetchContent_Declare(ieum GIT_REPOSITORY https://github.com/ieum-cpp/ieum.git GIT_TAG v0.4.0)
 FetchContent_MakeAvailable(ieum)
 
 add_executable(app main.cpp)
