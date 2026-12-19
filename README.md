@@ -10,20 +10,20 @@ English | [한국어](README.ko.md)
 This is a complete HTTP server:
 
 ```cpp
-#include <ieum/itda/http.hpp>
+#include <ieum/net/http.hpp>
 
-namespace itda = ieum::itda;
-using itda::Json;
-using itda::http::Request, itda::http::Response;
+namespace net = ieum::net;
+using net::Json;
+using net::http::Request, net::http::Response;
 
 Response hello() { return Response::text("hello\n"); }
 
 Response user(Request request) { return Response::json(Json{{"id", request.param_int("id")}}); }
 
 int main() {
-    itda::http::Router router;
+    net::http::Router router;
     router.get("/", hello).get("/users/:id", user);
-    itda::http::run(8080, router);
+    net::http::run(8080, router);
 }
 ```
 
@@ -49,13 +49,13 @@ HTTP/1.1, one server thread, 64 connections, measured on 2026-12-10.
 
 | Server | Requests/s | p99 (ms) |
 |---|---|---|
-| itda | 106,780 | 0.75 |
+| net | 106,780 | 0.75 |
 | Rust hyper | 104,639 | 0.74 |
 | Drogon | 88,588 | 1.39 |
 | Boost.Beast | 69,916 | 1.21 |
 | Go net/http | 45,712 | 2.91 |
 
-These numbers compare servers on a 6-vCPU virtual machine over loopback. They are not real network performance. itda is measured with a direct handler, without the router. See the [method and full results](libs/itda/docs/benchmarks/README.md) (Korean).
+These numbers compare servers on a 6-vCPU virtual machine over loopback. They are not real network performance. net is measured with a direct handler, without the router. See the [method and full results](libs/net/docs/benchmarks/README.md) (Korean).
 
 ## Getting started
 
@@ -70,7 +70,7 @@ FetchContent_Declare(ieum GIT_REPOSITORY https://github.com/ieum-cpp/ieum.git GI
 FetchContent_MakeAvailable(ieum)
 
 add_executable(app main.cpp)
-target_link_libraries(app PRIVATE ieum::itda)
+target_link_libraries(app PRIVATE ieum::net)
 ```
 
 ```sh
@@ -85,8 +85,8 @@ Each library is built and tested on its own, so you can use only the ones you ne
 
 | Library | Description | CMake target | Header |
 |---|---|---|---|
-| [itda](libs/itda/README.md) | Coroutine networking: TCP, UDP, Unix sockets, HTTP/1.1 and HTTP/2 server and client, WebSocket, TLS, JSON | `ieum::itda`, `ieum::itda_tls` | `<ieum/itda.hpp>` |
-| [dure](libs/dure/README.md) | Thread pool | `ieum::dure` | `<ieum/dure.hpp>` |
+| [net](libs/net/README.md) | Coroutine networking: TCP, UDP, Unix sockets, HTTP/1.1 and HTTP/2 server and client, WebSocket, TLS, JSON | `ieum::net`, `ieum::net_tls` | `<ieum/net.hpp>` |
+| [concurrency](libs/concurrency/README.md) | Thread pool | `ieum::concurrency` | `<ieum/concurrency.hpp>` |
 
 ## Requirements
 
@@ -103,16 +103,16 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Add `-DITDA_TLS=ON` to build the TLS module. All options are listed in the [installation guide](libs/itda/docs/usage/01-install.md) (Korean).
+Add `-DIEUM_NET_TLS=ON` to build the TLS module. All options are listed in the [installation guide](libs/net/docs/usage/01-install.md) (Korean).
 
 ## Documentation
 
 The detailed documentation is currently written in Korean.
 
-- [itda guide](libs/itda/docs/usage/README.md)
-- [itda API reference](libs/itda/docs/usage/06-api-reference.md)
-- [dure](libs/dure/README.md)
-- [Benchmarks](libs/itda/docs/benchmarks/README.md)
+- [net guide](libs/net/docs/usage/README.md)
+- [net API reference](libs/net/docs/usage/06-api-reference.md)
+- [concurrency](libs/concurrency/README.md)
+- [Benchmarks](libs/net/docs/benchmarks/README.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## License

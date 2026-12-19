@@ -2,6 +2,24 @@
 
 ## 릴리스 전
 
+### 이름 변경 (호환되지 않음)
+
+라이브러리 `itda`는 `net`으로, `dure`는 `concurrency`로 바뀌었습니다. 이전 이름은 남기지 않았으므로 코드와 빌드 설정을 고쳐야 합니다.
+
+| 이전 | 이후 |
+|---|---|
+| `<ieum/itda.hpp>`, `<ieum/itda/...>` | `<ieum/net.hpp>`, `<ieum/net/...>` |
+| `<ieum/dure.hpp>` | `<ieum/concurrency.hpp>` |
+| `ieum::itda`, `ieum::dure` (네임스페이스) | `ieum::net`, `ieum::concurrency` |
+| `ieum::itda`, `ieum::itda_tls`, `ieum::itda_zlib`, `ieum::dure` (CMake 타깃) | `ieum::net`, `ieum::net_tls`, `ieum::net_zlib`, `ieum::concurrency` |
+| `find_package(ieum COMPONENTS itda dure)` | `find_package(ieum COMPONENTS net concurrency)` |
+| `ITDA_TLS`, `ITDA_ZLIB` 등 빌드 옵션 | `IEUM_NET_TLS`, `IEUM_NET_ZLIB` 등 |
+| `ITDA_JSON`, `ITDA_JSON_READ`, `ITDA_JSON_WRITE` | `IEUM_JSON`, `IEUM_JSON_READ`, `IEUM_JSON_WRITE` |
+| `itda_to_json`, `itda_from_json` | `ieum_to_json`, `ieum_from_json` |
+| 메트릭 `itda_requests_total` 등 | `ieum_net_requests_total` 등 |
+
+### 그 밖의 변경
+
 - 다른 스레드에서 `post`한 메시지가 대기열에 한도 없이 쌓이던 것을 고쳤습니다. 받는 스레드가 따라오지 못해 `max_send_queue`를 넘으면 그 연결을 끊습니다.
 - 성능: `Group::post`, `post_binary`가 다른 스레드의 연결마다 호출하고 복사하던 것을 스레드마다 한 번으로 줄였습니다.
 - HTTP/1.1 응답에 `Connection: keep-alive` 헤더를 붙이지 않습니다(HTTP/1.1은 기본이 연결 유지). HTTP/1.0 클라이언트와 `Connection: close`는 그대로입니다.

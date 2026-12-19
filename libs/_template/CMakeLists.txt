@@ -4,7 +4,7 @@ set_target_properties(ieum___name__ PROPERTIES EXPORT_NAME __name__)
 target_include_directories(ieum___name__ PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>)
 target_compile_features(ieum___name__ PUBLIC cxx_std_20)
 target_compile_options(ieum___name__ PRIVATE -Wall -Wextra -Wpedantic)
-# Depending on another library: target_link_libraries(ieum___name__ PUBLIC ieum::itda), which makes the dependency visible.
+# Depending on another library: target_link_libraries(ieum___name__ PUBLIC ieum::net), which makes the dependency visible.
 ieum_register(TARGET ieum___name__ COMPONENT __name__)
 
 if(IEUM_INSTALL)
