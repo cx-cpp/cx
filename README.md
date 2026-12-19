@@ -66,7 +66,7 @@ cmake_minimum_required(VERSION 3.22)
 project(app LANGUAGES CXX)
 
 include(FetchContent)
-FetchContent_Declare(cx GIT_REPOSITORY https://github.com/cx-cpp/cx.git GIT_TAG v0.4.0)
+FetchContent_Declare(cx GIT_REPOSITORY https://github.com/cx-cpp/cx.git GIT_TAG v0.5.0)
 FetchContent_MakeAvailable(cx)
 
 add_executable(app main.cpp)
@@ -77,7 +77,7 @@ target_link_libraries(app PRIVATE cx::net)
 cmake -S . -B build && cmake --build build && ./build/app
 ```
 
-The documentation describes release `v0.4.0`. Changes between releases are listed in the [CHANGELOG](CHANGELOG.md) (Korean). For code that is not released yet, put `main` or a commit hash in `GIT_TAG`.
+The documentation describes release `v0.5.0`. Changes between releases are listed in the [CHANGELOG](CHANGELOG.md) (Korean). For code that is not released yet, put `main` or a commit hash in `GIT_TAG`.
 
 ## Libraries
 
