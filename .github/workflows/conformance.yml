@@ -6,7 +6,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DIEUM_NET_TLS=ON -DIEUM_NET_ZLIB=ON -DIEUM_BUILD_TESTS=OFF
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCX_NET_TLS=ON -DCX_NET_ZLIB=ON -DCX_BUILD_TESTS=OFF
       - run: cmake --build build -j --target net_conformance_server
       - run: curl -sSfL https://github.com/summerwind/h2spec/releases/download/v2.6.0/h2spec_linux_amd64.tar.gz | tar xz h2spec
       - run: python3 -u libs/net/conformance/run.py "$(find build -name net_conformance_server -type f)" ./h2spec 2>&1 | tee run.log

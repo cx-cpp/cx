@@ -1,4 +1,4 @@
-# IEUM
+# CX
 
 **C++20 coroutine HTTP server and networking library with no third-party dependencies** (OpenSSL only for TLS, zlib only for compression).
 
@@ -10,9 +10,9 @@ English | [한국어](README.ko.md)
 This is a complete HTTP server:
 
 ```cpp
-#include <ieum/net/http.hpp>
+#include <cx/net/http.hpp>
 
-namespace net = ieum::net;
+namespace net = cx::net;
 using net::Json;
 using net::http::Request, net::http::Response;
 
@@ -66,11 +66,11 @@ cmake_minimum_required(VERSION 3.22)
 project(app LANGUAGES CXX)
 
 include(FetchContent)
-FetchContent_Declare(ieum GIT_REPOSITORY https://github.com/ieum-cpp/ieum.git GIT_TAG v0.4.0)
-FetchContent_MakeAvailable(ieum)
+FetchContent_Declare(cx GIT_REPOSITORY https://github.com/ieum-cpp/ieum.git GIT_TAG v0.4.0)
+FetchContent_MakeAvailable(cx)
 
 add_executable(app main.cpp)
-target_link_libraries(app PRIVATE ieum::net)
+target_link_libraries(app PRIVATE cx::net)
 ```
 
 ```sh
@@ -85,8 +85,8 @@ Each library is built and tested on its own, so you can use only the ones you ne
 
 | Library | Description | CMake target | Header |
 |---|---|---|---|
-| [net](libs/net/README.md) | Coroutine networking: TCP, UDP, Unix sockets, HTTP/1.1 and HTTP/2 server and client, WebSocket, TLS, JSON | `ieum::net`, `ieum::net_tls` | `<ieum/net.hpp>` |
-| [concurrency](libs/concurrency/README.md) | Thread pool | `ieum::concurrency` | `<ieum/concurrency.hpp>` |
+| [net](libs/net/README.md) | Coroutine networking: TCP, UDP, Unix sockets, HTTP/1.1 and HTTP/2 server and client, WebSocket, TLS, JSON | `cx::net`, `cx::net_tls` | `<cx/net.hpp>` |
+| [concurrency](libs/concurrency/README.md) | Thread pool | `cx::concurrency` | `<cx/concurrency.hpp>` |
 
 ## Requirements
 
@@ -103,7 +103,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Add `-DIEUM_NET_TLS=ON` to build the TLS module. All options are listed in the [installation guide](libs/net/docs/usage/01-install.md) (Korean).
+Add `-DCX_NET_TLS=ON` to build the TLS module. All options are listed in the [installation guide](libs/net/docs/usage/01-install.md) (Korean).
 
 ## Documentation
 

@@ -10,10 +10,10 @@ jobs:
         sanitize: ["OFF", "ON"]
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DIEUM_SANITIZE=${{ matrix.sanitize }} -DIEUM_NET_TLS=ON -DIEUM_NET_ZLIB=ON
+      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCX_SANITIZE=${{ matrix.sanitize }} -DCX_NET_TLS=ON -DCX_NET_ZLIB=ON
       - run: cmake --build build -j
       - run: ctest --test-dir build --output-on-failure
-  io_uring: # the same tests with IEUM_NET_IOURING
+  io_uring: # the same tests with CX_NET_IOURING
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -21,10 +21,10 @@ jobs:
         sanitize: ["OFF", "ON"]
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DIEUM_NET_IOURING=ON -DIEUM_SANITIZE=${{ matrix.sanitize }} -DIEUM_NET_TLS=ON -DIEUM_NET_ZLIB=ON
+      - run: cmake -S . -B build -DCX_NET_IOURING=ON -DCX_SANITIZE=${{ matrix.sanitize }} -DCX_NET_TLS=ON -DCX_NET_ZLIB=ON
       - run: cmake --build build -j
-      - run: IEUM_NET_EXPECT_IOURING=1 ctest --test-dir build --output-on-failure # fails when the loop fell back to epoll
-  tsan: # the unit tests under ThreadSanitizer, which does not combine with IEUM_SANITIZE
+      - run: CX_NET_EXPECT_IOURING=1 ctest --test-dir build --output-on-failure # fails when the loop fell back to epoll
+  tsan: # the unit tests under ThreadSanitizer, which does not combine with CX_SANITIZE
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -32,7 +32,7 @@ jobs:
         compiler: [g++, clang++]
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS=-fsanitize=thread -DIEUM_NET_TLS=ON -DIEUM_NET_ZLIB=ON
+      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS=-fsanitize=thread -DCX_NET_TLS=ON -DCX_NET_ZLIB=ON
       - run: cmake --build build -j
       - run: sudo sysctl vm.mmap_rnd_bits=28 # ThreadSanitizer cannot map its memory with more
       - run: ctest --test-dir build --output-on-failure 2>&1 | tee ctest.log
@@ -45,14 +45,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DIEUM_FUZZ=ON -DIEUM_BUILD_TESTS=OFF -DIEUM_BUILD_EXAMPLES=OFF -DIEUM_NET_TLS=ON -DIEUM_NET_ZLIB=ON
+      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCX_FUZZ=ON -DCX_BUILD_TESTS=OFF -DCX_BUILD_EXAMPLES=OFF -DCX_NET_TLS=ON -DCX_NET_ZLIB=ON
       - run: cmake --build build -j
       - run: python3 libs/net/fuzz/seeds.py corpus
       - run: |
           for name in server socket files split hpack json client message multipart tls fetch compress; do
             "$(find build -name net_fuzz_$name -type f)" -max_total_time=45 -timeout=10 -dict=libs/net/fuzz/http.dict corpus/$name
           done
-      - run: cmake -S . -B build-threads -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DIEUM_FUZZ=ON -DIEUM_FUZZ_THREADS=ON -DIEUM_BUILD_TESTS=OFF -DIEUM_BUILD_EXAMPLES=OFF
+      - run: cmake -S . -B build-threads -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCX_FUZZ=ON -DCX_FUZZ_THREADS=ON -DCX_BUILD_TESTS=OFF -DCX_BUILD_EXAMPLES=OFF
       - run: cmake --build build-threads -j
       - run: |
           sudo sysctl vm.mmap_rnd_bits=28 # ThreadSanitizer of clang 18 cannot map its memory with more

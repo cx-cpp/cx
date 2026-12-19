@@ -4,19 +4,20 @@
 
 ### 이름 변경 (호환되지 않음)
 
-라이브러리 `itda`는 `net`으로, `dure`는 `concurrency`로 바뀌었습니다. 이전 이름은 남기지 않았으므로 코드와 빌드 설정을 고쳐야 합니다.
+라이브러리 모음 `ieum`은 `cx`로, `itda`는 `net`으로, `dure`는 `concurrency`로 바뀌었습니다. 이전 이름은 남기지 않았으므로 코드와 빌드 설정을 고쳐야 합니다. 저장소 주소는 그대로입니다.
 
 | 이전 | 이후 |
 |---|---|
-| `<ieum/itda.hpp>`, `<ieum/itda/...>` | `<ieum/net.hpp>`, `<ieum/net/...>` |
-| `<ieum/dure.hpp>` | `<ieum/concurrency.hpp>` |
-| `ieum::itda`, `ieum::dure` (네임스페이스) | `ieum::net`, `ieum::concurrency` |
-| `ieum::itda`, `ieum::itda_tls`, `ieum::itda_zlib`, `ieum::dure` (CMake 타깃) | `ieum::net`, `ieum::net_tls`, `ieum::net_zlib`, `ieum::concurrency` |
-| `find_package(ieum COMPONENTS itda dure)` | `find_package(ieum COMPONENTS net concurrency)` |
-| `ITDA_TLS`, `ITDA_ZLIB` 등 빌드 옵션 | `IEUM_NET_TLS`, `IEUM_NET_ZLIB` 등 |
-| `ITDA_JSON`, `ITDA_JSON_READ`, `ITDA_JSON_WRITE` | `IEUM_JSON`, `IEUM_JSON_READ`, `IEUM_JSON_WRITE` |
-| `itda_to_json`, `itda_from_json` | `ieum_to_json`, `ieum_from_json` |
-| 메트릭 `itda_requests_total` 등 | `ieum_net_requests_total` 등 |
+| `<ieum/itda.hpp>`, `<ieum/itda/...>` | `<cx/net.hpp>`, `<cx/net/...>` |
+| `<ieum/dure.hpp>` | `<cx/concurrency.hpp>` |
+| `ieum::itda`, `ieum::dure` (네임스페이스) | `cx::net`, `cx::concurrency` |
+| `ieum::itda`, `ieum::itda_tls`, `ieum::itda_zlib`, `ieum::dure` (CMake 타깃) | `cx::net`, `cx::net_tls`, `cx::net_zlib`, `cx::concurrency` |
+| `find_package(ieum COMPONENTS itda dure)` | `find_package(cx COMPONENTS net concurrency)` |
+| `IEUM_BUILD_TESTS` 등 빌드 옵션 | `CX_BUILD_TESTS` 등 |
+| `ITDA_TLS`, `ITDA_ZLIB` 등 빌드 옵션 | `CX_NET_TLS`, `CX_NET_ZLIB` 등 |
+| `ITDA_JSON`, `ITDA_JSON_READ`, `ITDA_JSON_WRITE` | `CX_JSON`, `CX_JSON_READ`, `CX_JSON_WRITE` |
+| `itda_to_json`, `itda_from_json` | `cx_to_json`, `cx_from_json` |
+| 메트릭 `itda_requests_total` 등 | `cx_net_requests_total` 등 |
 
 ### 그 밖의 변경
 

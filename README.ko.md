@@ -1,4 +1,4 @@
-# IEUM
+# CX
 
 **외부 의존성이 없는 C++20 코루틴 HTTP 서버·네트워크 라이브러리** (TLS만 OpenSSL 사용)
 
@@ -7,14 +7,14 @@
 
 [English](README.md) | 한국어
 
-IEUM은 C++20 표준을 기반으로 개발한 라이브러리 모음입니다. 네트워크 라이브러리 net과 스레드 풀 라이브러리 concurrency로 구성됩니다. 공개 API를 간결하게 유지하는 것을 목적으로 합니다.
+CX는 C++20 표준을 기반으로 개발한 라이브러리 모음입니다. 네트워크 라이브러리 net과 스레드 풀 라이브러리 concurrency로 구성됩니다. 공개 API를 간결하게 유지하는 것을 목적으로 합니다.
 
 다음 코드는 HTTP 서버의 전체 소스입니다.
 
 ```cpp
-#include <ieum/net/http.hpp>
+#include <cx/net/http.hpp>
 
-namespace net = ieum::net;
+namespace net = cx::net;
 using net::Json;
 using net::http::Request, net::http::Response;
 
@@ -68,11 +68,11 @@ cmake_minimum_required(VERSION 3.22)
 project(app LANGUAGES CXX)
 
 include(FetchContent)
-FetchContent_Declare(ieum GIT_REPOSITORY https://github.com/ieum-cpp/ieum.git GIT_TAG v0.4.0)
-FetchContent_MakeAvailable(ieum)
+FetchContent_Declare(cx GIT_REPOSITORY https://github.com/ieum-cpp/ieum.git GIT_TAG v0.4.0)
+FetchContent_MakeAvailable(cx)
 
 add_executable(app main.cpp)
-target_link_libraries(app PRIVATE ieum::net)
+target_link_libraries(app PRIVATE cx::net)
 ```
 
 ```sh
@@ -87,8 +87,8 @@ cmake -S . -B build && cmake --build build && ./build/app
 
 | 라이브러리 | 설명 | CMake 대상 | 헤더 |
 |---|---|---|---|
-| [net](libs/net/README.md) | C++20 코루틴 기반 네트워크 라이브러리. TCP, HTTP/1.1·HTTP/2 서버, HTTP 클라이언트, WebSocket 서버, TLS, JSON을 제공합니다. | `ieum::net`, `ieum::net_tls` | `<ieum/net.hpp>` |
-| [concurrency](libs/concurrency/README.md) | C++20 동시성 라이브러리. 스레드 풀을 제공합니다. | `ieum::concurrency` | `<ieum/concurrency.hpp>` |
+| [net](libs/net/README.md) | C++20 코루틴 기반 네트워크 라이브러리. TCP, HTTP/1.1·HTTP/2 서버, HTTP 클라이언트, WebSocket 서버, TLS, JSON을 제공합니다. | `cx::net`, `cx::net_tls` | `<cx/net.hpp>` |
+| [concurrency](libs/concurrency/README.md) | C++20 동시성 라이브러리. 스레드 풀을 제공합니다. | `cx::concurrency` | `<cx/concurrency.hpp>` |
 
 메모리 라이브러리는 향후 `libs/` 아래에 추가할 예정입니다.
 
@@ -111,12 +111,12 @@ ctest --test-dir build --output-on-failure
 
 | 옵션 | 설명 |
 |---|---|
-| `-DIEUM_BUILD_<이름>=OFF` | 해당 라이브러리를 빌드하지 않습니다. 예: `IEUM_BUILD_NET` |
-| `-DIEUM_BUILD_TESTS=OFF` | 테스트를 빌드하지 않습니다. |
-| `-DIEUM_BUILD_EXAMPLES=OFF` | 예제를 빌드하지 않습니다. |
-| `-DIEUM_INSTALL=OFF` | 설치 규칙을 생성하지 않습니다. |
-| `-DIEUM_SANITIZE=ON` | AddressSanitizer와 UBSan을 사용합니다. |
-| `-DIEUM_NET_TLS=ON` | net의 TLS 모듈을 빌드합니다. OpenSSL 3이 필요합니다. |
+| `-DCX_BUILD_<이름>=OFF` | 해당 라이브러리를 빌드하지 않습니다. 예: `CX_BUILD_NET` |
+| `-DCX_BUILD_TESTS=OFF` | 테스트를 빌드하지 않습니다. |
+| `-DCX_BUILD_EXAMPLES=OFF` | 예제를 빌드하지 않습니다. |
+| `-DCX_INSTALL=OFF` | 설치 규칙을 생성하지 않습니다. |
+| `-DCX_SANITIZE=ON` | AddressSanitizer와 UBSan을 사용합니다. |
+| `-DCX_NET_TLS=ON` | net의 TLS 모듈을 빌드합니다. OpenSSL 3이 필요합니다. |
 
 GitHub Actions 워크플로(`.github/workflows/ci.yml`)는 g++와 clang++을 각각 sanitizer 사용 여부에 따라 빌드합니다.
 
@@ -125,26 +125,26 @@ GitHub Actions 워크플로(`.github/workflows/ci.yml`)는 g++와 clang++을 각
 CMake에서는 `find_package`, `add_subdirectory`, `FetchContent` 중 하나로 가져옵니다.
 
 ```cmake
-find_package(ieum REQUIRED COMPONENTS net)
-target_link_libraries(app PRIVATE ieum::net)
+find_package(cx REQUIRED COMPONENTS net)
+target_link_libraries(app PRIVATE cx::net)
 ```
 
-설치된 모든 라이브러리는 `ieum::all` 대상으로 한 번에 링크합니다. 소스에서는 라이브러리별 헤더를 포함합니다. `<ieum/ieum.hpp>`는 설치된 모든 라이브러리의 통합 헤더를 포함합니다.
+설치된 모든 라이브러리는 `cx::all` 대상으로 한 번에 링크합니다. 소스에서는 라이브러리별 헤더를 포함합니다. `<cx/cx.hpp>`는 설치된 모든 라이브러리의 통합 헤더를 포함합니다.
 
-`namespace net = ieum::net;` 별칭은 라이브러리가 제공하지 않습니다. 필요하면 사용하는 쪽에서 선언합니다. 세 가지 사용 방법은 [net 설치 문서](libs/net/docs/usage/01-install.md)에 있습니다.
+`namespace net = cx::net;` 별칭은 라이브러리가 제공하지 않습니다. 필요하면 사용하는 쪽에서 선언합니다. 세 가지 사용 방법은 [net 설치 문서](libs/net/docs/usage/01-install.md)에 있습니다.
 
 ## 디렉터리 구조
 
 ```
-CMakeLists.txt             libs/ 아래 라이브러리를 빌드하고 ieum::all, 설치 규칙을 생성
-cmake/ieumConfig.cmake.in  find_package(ieum COMPONENTS ...)용 설정 파일 틀
-include/ieum/ieum.hpp      설치된 라이브러리의 통합 헤더
-libs/<이름>/               라이브러리 하나: include/ieum/, src/, tests/, examples/, docs/, CMakeLists.txt
+CMakeLists.txt             libs/ 아래 라이브러리를 빌드하고 cx::all, 설치 규칙을 생성
+cmake/cxConfig.cmake.in  find_package(cx COMPONENTS ...)용 설정 파일 틀
+include/cx/cx.hpp      설치된 라이브러리의 통합 헤더
+libs/<이름>/               라이브러리 하나: include/cx/, src/, tests/, examples/, docs/, CMakeLists.txt
 libs/_template/            새 라이브러리의 틀
 tools/new-lib.py           틀을 복사해 새 라이브러리를 생성하는 스크립트
 ```
 
-각 라이브러리는 자기 `CMakeLists.txt`에서 대상을 만들고 `ieum_register()`로 등록합니다. 다른 라이브러리에 의존하려면 `ieum::<이름>` 대상을 링크합니다. 새 라이브러리를 만드는 방법은 [libs/_template/README.md](libs/_template/README.md)에 있습니다.
+각 라이브러리는 자기 `CMakeLists.txt`에서 대상을 만들고 `cx_register()`로 등록합니다. 다른 라이브러리에 의존하려면 `cx::<이름>` 대상을 링크합니다. 새 라이브러리를 만드는 방법은 [libs/_template/README.md](libs/_template/README.md)에 있습니다.
 
 ## 문서
 
