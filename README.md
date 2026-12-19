@@ -2,7 +2,7 @@
 
 **C++20 coroutine HTTP server and networking library with no third-party dependencies** (OpenSSL only for TLS, zlib only for compression).
 
-[![ci](https://github.com/ieum-cpp/ieum/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ieum-cpp/ieum/actions/workflows/ci.yml)
+[![ci](https://github.com/cx-cpp/cx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cx-cpp/cx/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 English | [한국어](README.ko.md)
@@ -66,7 +66,7 @@ cmake_minimum_required(VERSION 3.22)
 project(app LANGUAGES CXX)
 
 include(FetchContent)
-FetchContent_Declare(cx GIT_REPOSITORY https://github.com/ieum-cpp/ieum.git GIT_TAG v0.4.0)
+FetchContent_Declare(cx GIT_REPOSITORY https://github.com/cx-cpp/cx.git GIT_TAG v0.4.0)
 FetchContent_MakeAvailable(cx)
 
 add_executable(app main.cpp)
