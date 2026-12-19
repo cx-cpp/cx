@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Creates libs/<name>/ from libs/_template and registers its umbrella header in include/ieum/ieum.hpp."""
+"""Creates libs/<name>/ from libs/_template and registers its umbrella header in include/cx/cx.hpp."""
 import re
 import shutil
 import sys
@@ -21,8 +21,8 @@ def main():
     for path in target.rglob("*"):
         if path.is_file():
             path.write_text(path.read_text().replace("__name__", name))
-    umbrella = ROOT / "include" / "ieum" / "ieum.hpp"
-    umbrella.write_text(umbrella.read_text() + f"#if __has_include(<ieum/{name}.hpp>)\n#include <ieum/{name}.hpp>\n#endif\n")
+    umbrella = ROOT / "include" / "cx" / "cx.hpp"
+    umbrella.write_text(umbrella.read_text() + f"#if __has_include(<cx/{name}.hpp>)\n#include <cx/{name}.hpp>\n#endif\n")
     print(f"created libs/{name}; build with: cmake -S . -B build && cmake --build build && ctest --test-dir build")
 
 main()

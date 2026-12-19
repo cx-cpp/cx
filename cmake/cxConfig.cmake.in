@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+@CX_DEPENDENCY_CALLS@
+include("${CMAKE_CURRENT_LIST_DIR}/cxTargets.cmake")
+
+# find_package(cx COMPONENTS net) works for every library that was built and installed
+@CX_COMPONENT_VARIABLES@
+check_required_components(cx)

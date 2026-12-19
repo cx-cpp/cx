@@ -2,6 +2,27 @@
 
 ## 릴리스 전
 
+### 이름 변경 (호환되지 않음)
+
+라이브러리 모음 `ieum`은 `cx`로, `itda`는 `net`으로, `dure`는 `concurrency`로 바뀌었습니다. 이전 이름은 남기지 않았으므로 코드와 빌드 설정을 고쳐야 합니다. 저장소는 `cx-cpp/cx`로 옮겼습니다.
+
+| 이전 | 이후 |
+|---|---|
+| `<ieum/itda.hpp>`, `<ieum/itda/...>` | `<cx/net.hpp>`, `<cx/net/...>` |
+| `<ieum/dure.hpp>` | `<cx/concurrency.hpp>` |
+| `ieum::itda`, `ieum::dure` (네임스페이스) | `cx::net`, `cx::concurrency` |
+| `ieum::itda`, `ieum::itda_tls`, `ieum::itda_zlib`, `ieum::dure` (CMake 타깃) | `cx::net`, `cx::net_tls`, `cx::net_zlib`, `cx::concurrency` |
+| `find_package(ieum COMPONENTS itda dure)` | `find_package(cx COMPONENTS net concurrency)` |
+| `IEUM_BUILD_TESTS` 등 빌드 옵션 | `CX_BUILD_TESTS` 등 |
+| `ITDA_TLS`, `ITDA_ZLIB` 등 빌드 옵션 | `CX_NET_TLS`, `CX_NET_ZLIB` 등 |
+| `ITDA_JSON`, `ITDA_JSON_READ`, `ITDA_JSON_WRITE` | `CX_JSON`, `CX_JSON_READ`, `CX_JSON_WRITE` |
+| `itda_to_json`, `itda_from_json` | `cx_to_json`, `cx_from_json` |
+| 메트릭 `itda_requests_total` 등 | `cx_net_requests_total` 등 |
+
+### 그 밖의 변경
+
+- 다른 스레드에서 `post`한 메시지가 대기열에 한도 없이 쌓이던 것을 고쳤습니다. 받는 스레드가 따라오지 못해 `max_send_queue`를 넘으면 그 연결을 끊습니다.
+- 성능: `Group::post`, `post_binary`가 다른 스레드의 연결마다 호출하고 복사하던 것을 스레드마다 한 번으로 줄였습니다.
 - HTTP/1.1 응답에 `Connection: keep-alive` 헤더를 붙이지 않습니다(HTTP/1.1은 기본이 연결 유지). HTTP/1.0 클라이언트와 `Connection: close`는 그대로입니다.
 - 성능: JSON 응답의 힙 할당을 줄였습니다. `Json::Array`, `Json::Object`를 `Json`에 옮겨 담을 때 원소를 다시 만들지 않습니다.
 
