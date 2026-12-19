@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(cx VERSION 0.4.0 LANGUAGES CXX)
+project(cx VERSION 0.5.0 LANGUAGES CXX)
 
 option(CX_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
 option(CX_BUILD_TESTS "Build the tests of every library" ${PROJECT_IS_TOP_LEVEL})
