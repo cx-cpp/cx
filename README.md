@@ -39,7 +39,7 @@ HTTP/1.1 400 Bad Request
 
 - A handler is a function that takes values and returns a value.
 - Input that cannot be parsed is answered with 400. Handlers need no `try`/`catch`.
-- HTTP/1.1 and HTTP/2 server, HTTP/1.1 client, router with middleware, CORS, cookies, sessions, rate limiting, password hashing, multipart uploads, graceful shutdown, WebSocket server, streaming, file serving, TLS, JSON, thread pool.
+- HTTP/1.1 and HTTP/2 server, HTTP/1.1 client, router with middleware, CORS, cookies, sessions, rate limiting, password hashing, multipart uploads, graceful shutdown, WebSocket server, streaming, file serving, TLS, JSON, thread pool, channel.
 
 The project is at an early stage and the API may change. Only Linux is supported.
 
@@ -88,7 +88,7 @@ Each library is built and tested on its own, so you can use only the ones you ne
 | Library | Description | CMake target | Header |
 |---|---|---|---|
 | [net](https://github.com/cx-cpp/net/blob/main/README.md) | Coroutine networking: TCP, UDP, Unix sockets, HTTP/1.1 and HTTP/2 server and client, WebSocket, TLS, JSON | `cx::net`, `cx::net_tls` | `<cx/net.hpp>` |
-| [concurrency](https://github.com/cx-cpp/concurrency/blob/main/README.md) | Thread pool | `cx::concurrency` | `<cx/concurrency.hpp>` |
+| [concurrency](https://github.com/cx-cpp/concurrency/blob/main/README.md) | Thread pool, channel | `cx::concurrency` | `<cx/concurrency.hpp>` |
 
 ## Requirements
 
