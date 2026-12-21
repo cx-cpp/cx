@@ -7,7 +7,7 @@
 
 [English](README.md) | 한국어
 
-CX는 C++20 표준을 기반으로 개발한 라이브러리 모음입니다. 네트워크 라이브러리 net과 스레드 풀 라이브러리 concurrency로 구성됩니다. 공개 API를 간결하게 유지하는 것을 목적으로 합니다.
+CX는 C++20 표준을 기반으로 개발한 라이브러리 모음입니다. 네트워크 라이브러리 net과 동시성 라이브러리 concurrency로 구성됩니다. 공개 API를 간결하게 유지하는 것을 목적으로 합니다.
 
 다음 코드는 HTTP 서버의 전체 소스입니다.
 
@@ -88,7 +88,7 @@ cmake -S . -B build && cmake --build build && ./build/app
 | 라이브러리 | 설명 | CMake 대상 | 헤더 |
 |---|---|---|---|
 | [net](https://github.com/cx-cpp/net/blob/main/README.md) | C++20 코루틴 기반 네트워크 라이브러리. TCP, HTTP/1.1·HTTP/2 서버, HTTP 클라이언트, WebSocket 서버, TLS, JSON을 제공합니다. | `cx::net`, `cx::net_tls` | `<cx/net.hpp>` |
-| [concurrency](https://github.com/cx-cpp/concurrency/blob/main/README.md) | C++20 동시성 라이브러리. 스레드 풀을 제공합니다. | `cx::concurrency` | `<cx/concurrency.hpp>` |
+| [concurrency](https://github.com/cx-cpp/concurrency/blob/main/README.md) | C++20 동시성 라이브러리. 스레드 풀과 채널을 제공합니다. | `cx::concurrency` | `<cx/concurrency.hpp>` |
 
 메모리 라이브러리는 향후 `libs/` 아래에 추가할 예정입니다.
 
