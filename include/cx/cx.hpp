@@ -1,8 +1,8 @@
 #pragma once
-// Every IEUM library that is installed or on the include path. tools/new-lib.py appends a block here for each new library.
-#if __has_include(<ieum/net.hpp>)
-#include <ieum/net.hpp>
+// Every cx library that is installed or on the include path.
+#if __has_include(<cx/net.hpp>)
+#include <cx/net.hpp>
 #endif
-#if __has_include(<ieum/concurrency.hpp>)
-#include <ieum/concurrency.hpp>
+#if __has_include(<cx/concurrency.hpp>)
+#include <cx/concurrency.hpp>
 #endif

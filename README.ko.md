@@ -57,7 +57,7 @@ HTTP/1.1, 서버 스레드 1개, 연결 64개 조건이며 2026-12-10에 측정�
 | Boost.Beast | 69,916 | 1.21 |
 | Go net/http | 45,712 | 2.91 |
 
-vCPU 6개 가상 머신의 loopback에서 서버끼리 비교한 값이며 실제 네트워크 성능을 의미하지 않습니다. net은 라우터를 거치지 않는 핸들러로 측정했습니다. [방법과 전체 결과](libs/net/docs/benchmarks/README.md)를 확인하세요.
+vCPU 6개 가상 머신의 loopback에서 서버끼리 비교한 값이며 실제 네트워크 성능을 의미하지 않습니다. net은 라우터를 거치지 않는 핸들러로 측정했습니다. [방법과 전체 결과](https://github.com/cx-cpp/net/blob/main/docs/benchmarks/README.md)를 확인하세요.
 
 ## 시작하기
 
@@ -87,8 +87,8 @@ cmake -S . -B build && cmake --build build && ./build/app
 
 | 라이브러리 | 설명 | CMake 대상 | 헤더 |
 |---|---|---|---|
-| [net](libs/net/README.md) | C++20 코루틴 기반 네트워크 라이브러리. TCP, HTTP/1.1·HTTP/2 서버, HTTP 클라이언트, WebSocket 서버, TLS, JSON을 제공합니다. | `cx::net`, `cx::net_tls` | `<cx/net.hpp>` |
-| [concurrency](libs/concurrency/README.md) | C++20 동시성 라이브러리. 스레드 풀을 제공합니다. | `cx::concurrency` | `<cx/concurrency.hpp>` |
+| [net](https://github.com/cx-cpp/net/blob/main/README.md) | C++20 코루틴 기반 네트워크 라이브러리. TCP, HTTP/1.1·HTTP/2 서버, HTTP 클라이언트, WebSocket 서버, TLS, JSON을 제공합니다. | `cx::net`, `cx::net_tls` | `<cx/net.hpp>` |
+| [concurrency](https://github.com/cx-cpp/concurrency/blob/main/README.md) | C++20 동시성 라이브러리. 스레드 풀을 제공합니다. | `cx::concurrency` | `<cx/concurrency.hpp>` |
 
 메모리 라이브러리는 향후 `libs/` 아래에 추가할 예정입니다.
 
@@ -122,6 +122,8 @@ GitHub Actions 워크플로(`.github/workflows/ci.yml`)는 g++와 clang++을 각
 
 ## 사용 방법
 
+라이브러리는 저장소가 나뉘어 있고 `cx`가 서브모듈로 묶습니다. 직접 받을 때는 `git clone --recursive https://github.com/cx-cpp/cx.git`을 사용하세요. GitHub의 "Source code" 압축 파일에는 서브모듈이 들어 있지 않으므로 릴리스의 `cx-<버전>.tar.gz`를 받으세요.
+
 CMake에서는 `find_package`, `add_subdirectory`, `FetchContent` 중 하나로 가져옵니다.
 
 ```cmake
@@ -131,7 +133,7 @@ target_link_libraries(app PRIVATE cx::net)
 
 설치된 모든 라이브러리는 `cx::all` 대상으로 한 번에 링크합니다. 소스에서는 라이브러리별 헤더를 포함합니다. `<cx/cx.hpp>`는 설치된 모든 라이브러리의 통합 헤더를 포함합니다.
 
-`namespace net = cx::net;` 별칭은 라이브러리가 제공하지 않습니다. 필요하면 사용하는 쪽에서 선언합니다. 세 가지 사용 방법은 [net 설치 문서](libs/net/docs/usage/01-install.md)에 있습니다.
+`namespace net = cx::net;` 별칭은 라이브러리가 제공하지 않습니다. 필요하면 사용하는 쪽에서 선언합니다. 세 가지 사용 방법은 [net 설치 문서](https://github.com/cx-cpp/net/blob/main/docs/usage/01-install.md)에 있습니다.
 
 ## 디렉터리 구조
 
@@ -139,19 +141,17 @@ target_link_libraries(app PRIVATE cx::net)
 CMakeLists.txt             libs/ 아래 라이브러리를 빌드하고 cx::all, 설치 규칙을 생성
 cmake/cxConfig.cmake.in  find_package(cx COMPONENTS ...)용 설정 파일 틀
 include/cx/cx.hpp      설치된 라이브러리의 통합 헤더
-libs/<이름>/               라이브러리 하나: include/cx/, src/, tests/, examples/, docs/, CMakeLists.txt
-libs/_template/            새 라이브러리의 틀
-tools/new-lib.py           틀을 복사해 새 라이브러리를 생성하는 스크립트
+libs/<이름>/               라이브러리 저장소(서브모듈): include/cx/, src/, tests/, examples/, docs/, CMakeLists.txt
 ```
 
-각 라이브러리는 자기 `CMakeLists.txt`에서 대상을 만들고 `cx_register()`로 등록합니다. 다른 라이브러리에 의존하려면 `cx::<이름>` 대상을 링크합니다. 새 라이브러리를 만드는 방법은 [libs/_template/README.md](libs/_template/README.md)에 있습니다.
+각 라이브러리는 자기 `CMakeLists.txt`에서 대상을 만들고 `cx_register()`로 등록합니다. 다른 라이브러리에 의존하려면 `cx::<이름>` 대상을 링크합니다.
 
 ## 문서
 
-- [concurrency](libs/concurrency/README.md)
-- [net 사용법](libs/net/docs/usage/README.md)
-- [net API 레퍼런스](libs/net/docs/usage/06-api-reference.md)
-- [net 벤치마크](libs/net/docs/benchmarks/README.md)
+- [concurrency](https://github.com/cx-cpp/concurrency/blob/main/README.md)
+- [net 사용법](https://github.com/cx-cpp/net/blob/main/docs/usage/README.md)
+- [net API 레퍼런스](https://github.com/cx-cpp/net/blob/main/docs/usage/06-api-reference.md)
+- [net 벤치마크](https://github.com/cx-cpp/net/blob/main/docs/benchmarks/README.md)
 - [기여 방법](CONTRIBUTING.md)
 
 ## 라이선스
