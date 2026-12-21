@@ -1,0 +1,19 @@
+name: release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  archive: # GitHub's own source archives leave submodules out
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: recursive}
+      - run: |
+          name=cx-${TAG#v}
+          tar czf "$RUNNER_TEMP/$name.tar.gz" --exclude-vcs --transform "s,^\.,$name," .
+          gh release upload "$TAG" "$RUNNER_TEMP/$name.tar.gz" --clobber
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          GH_TOKEN: ${{ github.token }}

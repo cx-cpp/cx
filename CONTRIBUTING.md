@@ -8,4 +8,4 @@
 
 ## 처음 기여하기 좋은 작업
 
-지원하지 않는 기능은 [제한 사항](libs/net/README.md#제한-사항)에 있습니다.
+지원하지 않는 기능은 [제한 사항](https://github.com/cx-cpp/net/blob/main/README.md#제한-사항)에 있습니다.

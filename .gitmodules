@@ -1,0 +1,8 @@
+[submodule "libs/net"]
+	path = libs/net
+	url = ../net.git
+	branch = main
+[submodule "libs/concurrency"]
+	path = libs/concurrency
+	url = ../concurrency.git
+	branch = main

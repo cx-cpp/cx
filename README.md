@@ -55,9 +55,11 @@ HTTP/1.1, one server thread, 64 connections, measured on 2026-12-10.
 | Boost.Beast | 69,916 | 1.21 |
 | Go net/http | 45,712 | 2.91 |
 
-These numbers compare servers on a 6-vCPU virtual machine over loopback. They are not real network performance. net is measured with a direct handler, without the router. See the [method and full results](libs/net/docs/benchmarks/README.md) (Korean).
+These numbers compare servers on a 6-vCPU virtual machine over loopback. They are not real network performance. net is measured with a direct handler, without the router. See the [method and full results](https://github.com/cx-cpp/net/blob/main/docs/benchmarks/README.md) (Korean).
 
 ## Getting started
+
+Each library has its own repository, and `cx` brings them together as submodules. Clone with `git clone --recursive https://github.com/cx-cpp/cx.git`. GitHub's "Source code" archives leave submodules out, so download `cx-<version>.tar.gz` from a release instead.
 
 Save the code above as `main.cpp` and add this `CMakeLists.txt` next to it.
 
@@ -85,8 +87,8 @@ Each library is built and tested on its own, so you can use only the ones you ne
 
 | Library | Description | CMake target | Header |
 |---|---|---|---|
-| [net](libs/net/README.md) | Coroutine networking: TCP, UDP, Unix sockets, HTTP/1.1 and HTTP/2 server and client, WebSocket, TLS, JSON | `cx::net`, `cx::net_tls` | `<cx/net.hpp>` |
-| [concurrency](libs/concurrency/README.md) | Thread pool | `cx::concurrency` | `<cx/concurrency.hpp>` |
+| [net](https://github.com/cx-cpp/net/blob/main/README.md) | Coroutine networking: TCP, UDP, Unix sockets, HTTP/1.1 and HTTP/2 server and client, WebSocket, TLS, JSON | `cx::net`, `cx::net_tls` | `<cx/net.hpp>` |
+| [concurrency](https://github.com/cx-cpp/concurrency/blob/main/README.md) | Thread pool | `cx::concurrency` | `<cx/concurrency.hpp>` |
 
 ## Requirements
 
@@ -103,16 +105,16 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Add `-DCX_NET_TLS=ON` to build the TLS module. All options are listed in the [installation guide](libs/net/docs/usage/01-install.md) (Korean).
+Add `-DCX_NET_TLS=ON` to build the TLS module. All options are listed in the [installation guide](https://github.com/cx-cpp/net/blob/main/docs/usage/01-install.md) (Korean).
 
 ## Documentation
 
 The detailed documentation is currently written in Korean.
 
-- [net guide](libs/net/docs/usage/README.md)
-- [net API reference](libs/net/docs/usage/06-api-reference.md)
-- [concurrency](libs/concurrency/README.md)
-- [Benchmarks](libs/net/docs/benchmarks/README.md)
+- [net guide](https://github.com/cx-cpp/net/blob/main/docs/usage/README.md)
+- [net API reference](https://github.com/cx-cpp/net/blob/main/docs/usage/06-api-reference.md)
+- [concurrency](https://github.com/cx-cpp/concurrency/blob/main/README.md)
+- [Benchmarks](https://github.com/cx-cpp/net/blob/main/docs/benchmarks/README.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## License
