@@ -141,12 +141,10 @@ target_link_libraries(app PRIVATE cx::net)
 CMakeLists.txt             libs/ 아래 라이브러리를 빌드하고 cx::all, 설치 규칙을 생성
 cmake/cxConfig.cmake.in  find_package(cx COMPONENTS ...)용 설정 파일 틀
 include/cx/cx.hpp      설치된 라이브러리의 통합 헤더
-libs/<이름>/               라이브러리 하나: include/cx/, src/, tests/, examples/, docs/, CMakeLists.txt
-libs/_template/            새 라이브러리의 틀
-tools/new-lib.py           틀을 복사해 새 라이브러리를 생성하는 스크립트
+libs/<이름>/               라이브러리 저장소(서브모듈): include/cx/, src/, tests/, examples/, docs/, CMakeLists.txt
 ```
 
-각 라이브러리는 자기 `CMakeLists.txt`에서 대상을 만들고 `cx_register()`로 등록합니다. 다른 라이브러리에 의존하려면 `cx::<이름>` 대상을 링크합니다. 새 라이브러리를 만드는 방법은 [libs/_template/README.md](libs/_template/README.md)에 있습니다.
+각 라이브러리는 자기 `CMakeLists.txt`에서 대상을 만들고 `cx_register()`로 등록합니다. 다른 라이브러리에 의존하려면 `cx::<이름>` 대상을 링크합니다.
 
 ## 문서
 
